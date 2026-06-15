@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consumerê — Resolvemos Problemas dos Consumidores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --red:#E63946;
+  --red-dark:#c02030;
+  --navy:#1D2B3A;
+  --navy-mid:#243447;
+  --teal:#2EC4B6;
+  --cream:#F8F9FA;
+  --border:#e2e8f0;
+  --muted:#64748b;
+  --text:#1D2B3A;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;color:var(--text);background:#fff;overflow-x:hidden;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:68px;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-mark{width:38px;height:38px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#fff;letter-spacing:-0.5px;}
+.nav-logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--navy);}
+.nav-logo-text span{color:var(--red);}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;font-weight:400;transition:color 0.2s;}
+.nav-links a:hover{color:var(--red);}
+.nav-cta{display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-size:12px;padding:9px 20px;border-radius:100px;font-weight:500;text-decoration:none;transition:opacity 0.2s;}
+.nav-cta:hover{opacity:0.88;}
+.nav-cta svg{width:16px;height:16px;fill:#fff;}
+
+/* HERO */
+.hero{background:var(--navy);min-height:92vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-100px;right:40%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(230,57,70,0.15) 0%,transparent 70%);pointer-events:none;}
+.hero-left{padding:80px 60px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,70,0.12);border:1px solid rgba(230,57,70,0.25);padding:6px 14px;border-radius:100px;margin-bottom:28px;width:fit-content;opacity:0;animation:fadeUp 0.6s 0.1s forwards;}
+.hero-tag span{font-size:11px;color:var(--red);font-weight:500;letter-spacing:0.5px;}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.hero h1{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:#fff;line-height:1.05;margin-bottom:20px;opacity:0;animation:fadeUp 0.6s 0.3s forwards;}
+.hero h1 em{font-style:normal;color:var(--red);}
+.hero h1 .teal{color:var(--teal);}
+.hero-desc{font-size:15px;color:rgba(255,255,255,0.55);line-height:1.75;max-width:420px;font-weight:300;margin-bottom:36px;opacity:0;animation:fadeUp 0.6s 0.5s forwards;}
+.hero-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s 0.7s forwards;}
+.btn-red{background:var(--red);color:#fff;font-size:12px;padding:14px 28px;border-radius:8px;letter-spacing:0.3px;font-weight:600;border:none;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;gap:8px;}
+.btn-red:hover{background:var(--red-dark);}
+.btn-red svg{width:18px;height:18px;fill:#fff;}
+.btn-outline{font-size:12px;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.15);background:none;padding:14px 28px;border-radius:8px;cursor:pointer;transition:all 0.2s;font-weight:400;}
+.btn-outline:hover{color:#fff;border-color:rgba(255,255,255,0.4);}
+.hero-stats{display:flex;gap:32px;margin-top:52px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.08);opacity:0;animation:fadeUp 0.6s 0.9s forwards;}
+.hero-stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:#fff;}
+.hero-stat-num span{color:var(--red);}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,0.35);margin-top:2px;letter-spacing:0.3px;}
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center;padding:40px;}
+.hero-visual{position:relative;width:100%;max-width:420px;}
+.hero-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;margin-bottom:12px;backdrop-filter:blur(10px);opacity:0;animation:fadeUp 0.6s forwards;}
+.hero-card:nth-child(1){animation-delay:0.4s;}
+.hero-card:nth-child(2){animation-delay:0.6s;}
+.hero-card:nth-child(3){animation-delay:0.8s;}
+.hero-card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+.hero-card-icon svg{width:18px;height:18px;}
+.hero-card h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:#fff;margin-bottom:4px;}
+.hero-card p{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.5;}
+.hero-card-badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;margin-top:10px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+/* STRIP */
+.strip{background:var(--red);padding:0;overflow:hidden;}
+.strip-track{display:flex;animation:marquee 18s linear infinite;white-space:nowrap;}
+.strip-item{padding:14px 32px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:#fff;letter-spacing:1px;text-transform:uppercase;border-right:1px solid rgba(255,255,255,0.2);flex-shrink:0;display:flex;align-items:center;gap:10px;}
+.strip-item::before{content:'✓';font-size:14px;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* HOW IT WORKS */
+.how{background:var(--cream);padding:80px 60px;}
+.section-label{font-size:11px;color:var(--red);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:10px;}
+.section-title{font-family:'Syne',sans-serif;font-size:36px;font-weight:700;color:var(--text);line-height:1.15;margin-bottom:48px;}
+.section-title em{font-style:normal;color:var(--red);}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.step{position:relative;padding:32px 28px;background:#fff;border-radius:12px;border:1px solid var(--border);}
+.step-num{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:rgba(230,57,70,0.08);line-height:1;margin-bottom:16px;}
+.step-icon{width:40px;height:40px;background:rgba(230,57,70,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.step-icon svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.step h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:10px;}
+.step p{font-size:13px;color:var(--muted);line-height:1.65;}
+.step-connector{position:absolute;top:52px;right:-20px;width:40px;height:2px;background:var(--border);z-index:1;}
+.step:last-child .step-connector{display:none;}
+
+/* SERVICES */
+.services{background:#fff;padding:80px 60px;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.service-card{border:1px solid var(--border);border-radius:12px;padding:24px 20px;transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;cursor:pointer;}
+.service-card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:0 8px 24px rgba(230,57,70,0.08);}
+.service-icon{width:40px;height:40px;border-radius:8px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.service-card h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.3;}
+.service-card p{font-size:12px;color:var(--muted);line-height:1.6;}
+.service-tag{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;margin-top:12px;background:rgba(230,57,70,0.08);color:var(--red);}
+
+/* PROFILE */
+.profile{background:var(--navy);padding:80px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.profile-img-wrap{position:relative;}
+.profile-img{width:100%;border-radius:16px;overflow:hidden;background:url('https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=700&q=80') center top/cover;min-height:420px;}
+.profile-img-card{position:absolute;bottom:-20px;right:-20px;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 8px 32px rgba(0,0,0,0.2);}
+.profile-img-card-stat{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--red);}
+.profile-img-card-label{font-size:11px;color:var(--muted);margin-top:2px;}
+.profile-content .section-label{color:var(--teal);}
+.profile-content .section-title{color:#fff;margin-bottom:20px;}
+.profile-bio{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.8;font-weight:300;margin-bottom:28px;}
+.profile-credentials{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;}
+.profile-cred{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,0.5);}
+.profile-cred-check{width:18px;height:18px;border-radius:50%;background:rgba(46,196,182,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.profile-cred-check svg{width:10px;height:10px;stroke:var(--teal);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--cream);padding:80px 60px;}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:0;}
+.tcard{background:#fff;border:1px solid var(--border);border-radius:12px;padding:28px 24px;}
+.tcard-stars{color:var(--red);font-size:14px;letter-spacing:2px;margin-bottom:14px;}
+.tcard p{font-size:13.5px;color:var(--text);line-height:1.65;margin-bottom:18px;font-style:italic;}
+.tcard-author{font-size:11px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:8px;}
+.tcard-author::before{content:'';width:20px;height:1px;background:var(--border);}
+
+/* BANNER */
+.banner{background:var(--red);padding:60px;display:flex;align-items:center;justify-content:space-between;gap:40px;}
+.banner h2{font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#fff;line-height:1.2;}
+.banner p{font-size:14px;color:rgba(255,255,255,0.7);margin-top:8px;}
+.banner-btn{background:#fff;color:var(--red);font-size:12px;padding:14px 28px;border-radius:8px;font-weight:700;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:opacity 0.2s;display:flex;align-items:center;gap:8px;}
+.banner-btn:hover{opacity:0.9;}
+.banner-btn svg{width:18px;height:18px;fill:var(--red);}
+
+/* FAQ */
+.faq{background:#fff;padding:80px 60px;}
+.faq-inner{display:grid;grid-template-columns:1fr 1.8fr;gap:80px;align-items:start;}
+.faq-intro p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:16px;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-item:first-child{border-top:1px solid var(--border);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:18px 0;cursor:pointer;gap:16px;}
+.faq-q span{font-family:'Syne',sans-serif;font-size:15px;color:var(--text);font-weight:600;line-height:1.3;}
+.faq-icon{width:24px;height:24px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s,border-color 0.2s;}
+.faq-item.open .faq-icon{background:var(--red);border-color:var(--red);}
+.faq-icon svg{width:12px;height:12px;stroke:var(--muted);transition:stroke 0.2s,transform 0.3s;}
+.faq-item.open .faq-icon svg{stroke:#fff;transform:rotate(45deg);}
+.faq-a{font-size:13px;color:var(--muted);line-height:1.75;max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.3s;}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:18px;}
+
+/* CONTACT */
+.contact{background:var(--navy);padding:80px 60px;}
+.contact .section-label{color:var(--teal);}
+.contact .section-title{color:#fff;}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:48px;}
+.contact-info p{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.8;margin-bottom:28px;}
+.contact-detail{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:14px;line-height:1.5;}
+.contact-detail svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:1px;}
+.contact-social{display:flex;gap:10px;margin-top:24px;}
+.contact-social a{width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;transition:border-color 0.2s,background 0.2s;}
+.contact-social a:hover{border-color:var(--teal);background:rgba(46,196,182,0.1);}
+.contact-social svg{width:16px;height:16px;stroke:rgba(255,255,255,0.4);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke 0.2s;}
+.contact-social a:hover svg{stroke:var(--teal);}
+form{display:flex;flex-direction:column;gap:13px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+input,textarea,select{width:100%;padding:13px 16px;border:1px solid rgba(255,255,255,0.1);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;color:#fff;background:rgba(255,255,255,0.05);outline:none;transition:border-color 0.2s;}
+input:focus,textarea:focus,select:focus{border-color:var(--teal);}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.25);}
+select{color:rgba(255,255,255,0.4);}
+select option{background:var(--navy);color:#fff;}
+textarea{min-height:110px;resize:vertical;}
+.form-submit{background:var(--red);color:#fff;font-size:12px;padding:14px 28px;border-radius:8px;font-weight:600;border:none;cursor:pointer;align-self:flex-start;transition:background 0.2s;}
+.form-submit:hover{background:var(--red-dark);}
+
+/* FOOTER */
+footer{background:#141e29;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:rgba(255,255,255,0.4);}
+.footer-logo span{color:var(--red);}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.2);}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:11px;color:rgba(255,255,255,0.25);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--red);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 0.6s,transform 0.6s;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-left{padding:52px 24px 32px;}
+  .hero h1{font-size:34px;}
+  .hero-right{padding:0 24px 40px;}
+  .how,.services,.testimonials,.faq,.contact{padding:52px 24px;}
+  .steps,.services-grid,.tgrid,.faq-inner,.contact-inner{grid-template-columns:1fr;}
+  .profile{grid-template-columns:1fr;padding:52px 24px;}
+  .banner{flex-direction:column;padding:48px 24px;text-align:center;}
+  footer{padding:24px;flex-direction:column;text-align:center;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-stats{gap:20px;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">CS</div>
+    <div class="nav-logo-text">Consume<span>rê</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Quem somos</a>
+    <a href="#faq">Dúvidas</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <a href="https://wa.me/55XXXXXXXXXXX" class="nav-cta" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    Falar agora
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><div class="hero-tag-dot"></div><span>Atendimento online em todo o Brasil</span></div>
+    <h1>Seus direitos<br>de <em>consumidor</em><br>valem <span class="teal">dinheiro.</span></h1>
+    <p class="hero-desc">Especialistas em Direito do Consumidor. Resolvemos problemas com telefonia, bancos, energia, redes sociais e muito mais — sem você sair de casa.</p>
+    <div class="hero-btns">
+      <button class="btn-red" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Falar agora conosco
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">Ver nossos serviços</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">100<span>%</span></div><div class="hero-stat-label">Online, sem sair de casa</div></div>
+      <div><div class="hero-stat-num">+20</div><div class="hero-stat-label">Tipos de problemas resolvidos</div></div>
+      <div><div class="hero-stat-num">BR</div><div class="hero-stat-label">Todo o Brasil</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon" style="background:rgba(230,57,70,0.1);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E63946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.88-.88a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+        </div>
+        <h3>WhatsApp Banido</h3>
+        <p>Seu WhatsApp foi banido sem motivo? Você tem direito a indenização.</p>
+        <div class="hero-card-badge" style="background:rgba(230,57,70,0.1);color:#E63946;">Resolva agora →</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon" style="background:rgba(46,196,182,0.1);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2EC4B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Instagram Hackeado</h3>
+        <p>Conta invadida? Recupere seu perfil e seja indenizado pela invasão.</p>
+        <div class="hero-card-badge" style="background:rgba(46,196,182,0.1);color:#2EC4B6;">Resolva agora →</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon" style="background:rgba(255,196,0,0.1);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Negativação Indevida</h3>
+        <p>Negativado sem motivo? Gere dano moral e garanta seus direitos.</p>
+        <div class="hero-card-badge" style="background:rgba(255,196,0,0.1);color:#FFC400;">Resolva agora →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <div class="strip-item">WhatsApp Banido</div>
+    <div class="strip-item">Instagram Hackeado</div>
+    <div class="strip-item">Negativação Indevida</div>
+    <div class="strip-item">Corte de Energia</div>
+    <div class="strip-item">Fraude Bancária</div>
+    <div class="strip-item">Atraso de Voo</div>
+    <div class="strip-item">Operadora de Telefonia</div>
+    <div class="strip-item">TikTok Hackeado</div>
+    <div class="strip-item">Extravio de Bagagem</div>
+    <div class="strip-item">WhatsApp Banido</div>
+    <div class="strip-item">Instagram Hackeado</div>
+    <div class="strip-item">Negativação Indevida</div>
+    <div class="strip-item">Corte de Energia</div>
+    <div class="strip-item">Fraude Bancária</div>
+    <div class="strip-item">Atraso de Voo</div>
+    <div class="strip-item">Operadora de Telefonia</div>
+    <div class="strip-item">TikTok Hackeado</div>
+    <div class="strip-item">Extravio de Bagagem</div>
+  </div>
+</div>
+
+<section class="how" id="como-funciona">
+  <div class="section-label">Como funciona</div>
+  <div class="section-title">Resolvemos seu problema<br>em <em>3 passos simples</em></div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>Fale com a gente</h3>
+      <p>Entre em contato pelo WhatsApp ou formulário. Conte sua situação e tire suas dúvidas — sem compromisso.</p>
+      <div class="step-connector"></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <h3>Avaliamos seu caso</h3>
+      <p>Nossa equipe especializada analisa seu caso e indica a melhor estratégia para garantir seus direitos.</p>
+      <div class="step-connector"></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h3>Resolvemos e você recebe</h3>
+      <p>Cuidamos de todo o processo. Você acompanha tudo de casa e recebe sua indenização quando o caso é resolvido.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="section-label">Nossos serviços</div>
+  <div class="section-title" style="margin-bottom:40px;">O que <em>resolvemos</em> para você</div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(230,57,70,0.08);">📵</div>
+      <h3>WhatsApp Banido</h3>
+      <p>Banido sem motivo? Conheça seus direitos e saiba como ser indenizado.</p>
+      <div class="service-tag">Telefonia</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(46,196,182,0.08);">📸</div>
+      <h3>Instagram Hackeado ou Desativado</h3>
+      <p>Recupere sua conta e receba indenização pela invasão ou desativação indevida.</p>
+      <div class="service-tag">Redes Sociais</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(230,57,70,0.08);">⚡</div>
+      <h3>Corte Indevido de Energia</h3>
+      <p>Energia cortada sem aviso ou justificativa? Conheça seus direitos.</p>
+      <div class="service-tag">Energia</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(255,196,0,0.08);">🏦</div>
+      <h3>Fraude Bancária</h3>
+      <p>Cobranças indevidas, bloqueios de conta e fraudes bancárias.</p>
+      <div class="service-tag">Banco</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(46,196,182,0.08);">📋</div>
+      <h3>Negativação Indevida</h3>
+      <p>Negativado por bancos, operadoras ou distribuidoras de energia? Gere dano moral.</p>
+      <div class="service-tag">Crédito</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(230,57,70,0.08);">✈️</div>
+      <h3>Atraso de Voo e Bagagem</h3>
+      <p>Voo atrasado ou bagagem extraviada? Você tem direito a indenização.</p>
+      <div class="service-tag">Viagem</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(255,196,0,0.08);">📱</div>
+      <h3>Processo contra Operadora</h3>
+      <p>Único escritório especialista em Telefonia do Brasil. Garanta seus direitos.</p>
+      <div class="service-tag">Telefonia</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(46,196,182,0.08);">🎵</div>
+      <h3>TikTok Hackeado</h3>
+      <p>Conta do TikTok invadida? Recupere e seja indenizado pela invasão.</p>
+      <div class="service-tag">Redes Sociais</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(230,57,70,0.08);">💧</div>
+      <h3>Problemas com Empresa de Água</h3>
+      <p>Corte indevido, demora na religação ou negativação por Sabesp, CPFL, Águas do Rio?</p>
+      <div class="service-tag">Água</div>
+    </div>
+  </div>
+</section>
+
+<section class="profile" id="sobre">
+  <div class="profile-img-wrap">
+    <div class="profile-img"></div>
+    <div class="profile-img-card">
+      <div class="profile-img-card-stat">+20</div>
+      <div class="profile-img-card-label">Áreas de atuação</div>
+    </div>
+  </div>
+  <div class="profile-content">
+    <div class="section-label">Quem somos</div>
+    <div class="section-title" style="color:#fff;font-size:30px;margin-bottom:16px;">Especialistas em <em style="color:var(--teal);">Direito do Consumidor.</em></div>
+    <p class="profile-bio">Somos o Consumerê — equipe especializada em Direito do Consumidor com atendimento 100% online em todo o Brasil. Nossa advogada é formada pela Faculdade de Direito de Franca e pós-graduada e especialista em Direito do Consumidor, com foco em telefonia, bancos, energia elétrica, redes sociais e negativações indevidas.</p>
+    <div class="profile-credentials">
+      <div class="profile-cred"><div class="profile-cred-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Especialista em Direito do Consumidor</div>
+      <div class="profile-cred"><div class="profile-cred-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Pós-graduada pela Faculdade de Direito de Franca</div>
+      <div class="profile-cred"><div class="profile-cred-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Atendimento 100% online — todo o Brasil</div>
+      <div class="profile-cred"><div class="profile-cred-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>OAB/SP [XXX.XXX]</div>
+    </div>
+    <button class="btn-red" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Falar com a advogada
+    </button>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-label">Depoimentos</div>
+  <div class="section-title" style="margin-bottom:40px;">Clientes que <em>tiveram seus direitos garantidos</em></div>
+  <div class="tgrid">
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p>"Tive meu WhatsApp banido sem motivo nenhum. O Consumerê resolveu tudo online, sem eu precisar sair de casa. Fui indenizado em menos de 3 meses."</p>
+      <div class="tcard-author">Ricardo M., São Paulo</div>
+    </div>
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p>"Estava negativada indevidamente por uma operadora de telefonia. Eles cuidaram de tudo e ainda recebi danos morais. Atendimento impecável e muito humano."</p>
+      <div class="tcard-author">Ana C., Minas Gerais</div>
+    </div>
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p>"Meu Instagram foi hackeado e eu achei que tinha perdido tudo. O Consumerê recuperou minha conta e ainda consegui indenização. Super recomendo!"</p>
+      <div class="tcard-author">Juliana P., Rio de Janeiro</div>
+    </div>
+  </div>
+</section>
+
+<div class="banner">
+  <div>
+    <h2>Seu problema tem solução.<br>E pode te render uma indenização.</h2>
+    <p>Fale agora com nossa equipe — atendimento online, rápido e sem burocracia.</p>
+  </div>
+  <button class="banner-btn" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    Falar agora
+  </button>
+</div>
+
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div>
+      <div class="section-label">Dúvidas</div>
+      <div class="section-title">Perguntas<br><em>frequentes</em></div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.8;margin-top:16px;">Tire suas dúvidas sobre como funciona o atendimento e seus direitos como consumidor.</p>
+    </div>
+    <div>
+      <div class="faq-item">
+        <div class="faq-q"><span>O atendimento é realmente online?</span><div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">Sim, 100%. Todo o processo é feito de forma digital, sem que você precise sair de casa ou ir a um escritório. Atendemos clientes em todo o Brasil.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Quanto custa contratar o Consumerê?</span><div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">A avaliação inicial é gratuita. Em muitos casos, os honorários são pagos apenas quando você recebe a indenização — sem custo antecipado. Entre em contato para saber como funciona no seu caso.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Quanto tempo leva para resolver meu caso?</span><div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">Depende do tipo de problema. Casos extrajudiciais podem ser resolvidos em semanas. Ações judiciais variam, mas nossa equipe agiliza ao máximo e te mantém informado em cada etapa.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Posso realmente receber indenização?</span><div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">Sim. Muitos casos de negativação indevida, banimento de conta, corte de energia sem aviso e fraude bancária geram direito a danos morais. Avaliamos gratuitamente se o seu caso tem essa possibilidade.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Como começo?</span><div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">É simples: entre em contato pelo WhatsApp ou pelo formulário abaixo, conte sua situação e nossa equipe responde rapidamente com uma avaliação do seu caso.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="section-label">Contato</div>
+  <div class="section-title" style="color:#fff;">Fale com <em style="color:var(--teal);">nossa equipe</em></div>
+  <div class="contact-inner">
+    <div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.45);line-height:1.8;margin-bottom:28px;">Respondemos rapidamente. Atendimento 100% online para todo o Brasil.</p>
+      <div class="contact-detail"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>[XX] XXXXX-XXXX — WhatsApp</div>
+      <div class="contact-detail"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>[email@consumere.com.br]</div>
+      <div class="contact-social">
+        <a href="#" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault();this.innerHTML='<p style=\'font-family:Syne,sans-serif;font-size:20px;color:var(--teal);font-weight:700;\'>Mensagem enviada! Retornaremos em breve.</p>'">
+      <div class="form-row">
+        <input type="text" placeholder="Seu nome" required>
+        <input type="tel" placeholder="WhatsApp">
+      </div>
+      <input type="email" placeholder="Seu e-mail" required>
+      <select><option value="" disabled selected>Qual é o seu problema?</option><option>WhatsApp Banido</option><option>Instagram/TikTok Hackeado</option><option>Negativação Indevida</option><option>Fraude Bancária</option><option>Corte de Energia</option><option>Operadora de Telefonia</option><option>Atraso de Voo / Bagagem</option><option>Outro</option></select>
+      <textarea placeholder="Descreva brevemente sua situação..."></textarea>
+      <button type="submit" class="form-submit">Enviar mensagem</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Consume<span>rê</span></div>
+  <div class="footer-copy">© 2025 Consumerê — Especialistas em Direito do Consumidor</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">YouTube</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen)item.classList.add('open');
+  });
+});
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
